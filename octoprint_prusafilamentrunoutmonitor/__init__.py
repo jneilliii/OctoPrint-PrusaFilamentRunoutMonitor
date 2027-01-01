@@ -40,6 +40,9 @@ class PrusafilamentrunoutmonitorPlugin(octoprint.plugin.SettingsPlugin,
 
     # ~~ TemplatePlugin mixin
 
+    def is_template_autoescaped(self):
+        return True
+
     def get_template_vars(self):
         return {"plugin_version": self._plugin_version}
 

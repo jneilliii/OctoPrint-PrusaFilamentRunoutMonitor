@@ -1,0 +1,42 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Prusa-Filament-Runout"
+version = "1.1.2"
+description = "Plugin monitors Prusa Buddy firmware (MK4, Mini, XL, MK3.9) serial communications for specific conditions that indicate a filament runout on the printer and pauses the print job in OctoPrint."
+authors = [
+    { name = "jneilliii", email = "jneilliii+github@gmail.om" },
+]
+requires-python = ">=3,<4"
+dependencies = []
+dynamic = [
+    "license",
+]
+
+[project.entry-points."octoprint.plugin"]
+prusafilamentrunoutmonitor = "octoprint_prusafilamentrunoutmonitor"
+
+[project.urls]
+Homepage = "https://github.com/jneilliii/OctoPrint-PrusaFilamentRunoutMonitor"
+
+[project.optional-dependencies]
+develop = [
+    "go-task-bin",
+]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octoprint_prusafilamentrunoutmonitor",
+    "octoprint_prusafilamentrunoutmonitor.*",
+]
